@@ -1,0 +1,27 @@
+services:
+  tds-extractor:
+    build: .
+    image: tds-extractor:latest
+    container_name: tds-extractor
+    ports:
+      - "8501:8501"
+    volumes:
+      # Drop datasheet PDFs on the host here; point the app at /data/in.
+      - ./data/in:/data/in
+      # Written workbooks land here on the host.
+      - ./data/out:/data/out
+    environment:
+      - TDS_INPUT_DIR=/data/in
+      # Optional LLM fallback. Leave unset to stay fully offline (rules only).
+      # Provider: anthropic | openai | gemini | openai_compatible
+      - TDS_LLM_PROVIDER=${TDS_LLM_PROVIDER:-}
+      - TDS_LLM_API_KEY=${TDS_LLM_API_KEY:-}
+      - TDS_LLM_MODEL=${TDS_LLM_MODEL:-}
+      - TDS_LLM_BASE_URL=${TDS_LLM_BASE_URL:-}
+    # Modest caps suit the i3-6100T / 16GB box; adjust as needed.
+    deploy:
+      resources:
+        limits:
+          cpus: "3.0"
+          memory: 4g
+    restart: unless-stopped

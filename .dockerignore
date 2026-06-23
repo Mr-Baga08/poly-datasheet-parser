@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+data/
+*.xlsx
+*.pdf
+.venv/
+venv/
+.DS_Store
+*.zip
